@@ -1,0 +1,16 @@
+@if (request(); as req) {
+  <app-modal [title]="req.title" [maxWidth]="420" (dismiss)="cancel()">
+    <p class="confirm-message">{{ req.message }}</p>
+    <div modalFooter>
+      <button class="btn btn-ghost" (click)="cancel()">{{ req.cancelText || 'Cancel' }}</button>
+      <button
+        class="btn"
+        [class.btn-danger]="req.danger"
+        [class.btn-primary]="!req.danger"
+        (click)="accept()"
+      >
+        {{ req.confirmText || 'Confirm' }}
+      </button>
+    </div>
+  </app-modal>
+}

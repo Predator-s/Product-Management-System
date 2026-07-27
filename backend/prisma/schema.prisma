@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String // bcrypt hash
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id        Int       @id @default(autoincrement())
+  uniqueId  String    @unique // e.g. CAT-8F3K2A9Q
+  name      String    @unique
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  products  Product[]
+
+  @@index([name])
+}
+
+model Product {
+  id         Int      @id @default(autoincrement())
+  uniqueId   String   @unique // e.g. PRD-2B7X4M1Z
+  name       String
+  image      String? // relative path / URL
+  price      Decimal  @db.Decimal(12, 2)
+  categoryId Int
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([name])
+  @@index([price])
+  @@index([categoryId])
+}
+
+enum JobType {
+  BULK_UPLOAD
+  REPORT
+}
+
+enum JobStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model Job {
+  id           String    @id @default(uuid())
+  type         JobType
+  status       JobStatus @default(PENDING)
+  progress     Int       @default(0) // 0-100
+  total        Int       @default(0)
+  processed    Int       @default(0)
+  successCount Int       @default(0)
+  errorCount   Int       @default(0)
+  message      String?
+  resultPath   String? // for reports: file to download
+  errorsJson   String? // JSON array of row errors for bulk upload
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}

@@ -1,0 +1,42 @@
+.page-head {
+  margin-bottom: 20px;
+}
+.page-head h1 {
+  font-size: 26px;
+}
+.page-head p {
+  margin-top: 4px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.sort-th {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+.thumb.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--butter-soft);
+  color: var(--muted);
+}
+
+.name-cell {
+  font-weight: 600;
+}

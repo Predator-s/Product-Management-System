@@ -1,0 +1,53 @@
+<app-modal title="Bulk upload products" (dismiss)="dismiss.emit()">
+  <p class="muted" style="margin-top: 0">
+    Upload a CSV with columns <span class="mono">name, price, category, image</span>. Unknown
+    categories are created automatically. Large files are processed in the background, so the
+    request never times out.
+  </p>
+
+  <div class="dropzone">
+    <input type="file" accept=".csv" (change)="onFileSelected($event)" />
+    @if (file(); as f) {
+      <p class="row" style="justify-content: center">
+        <app-icon name="file" [size]="16" /> {{ f.name }} ({{ (f.size / 1024).toFixed(1) }} KB)
+      </p>
+    } @else {
+      <p class="muted">Choose a .csv file</p>
+    }
+  </div>
+
+  @if (job(); as j) {
+    <div class="job-box">
+      <div class="row between">
+        <span class="badge">{{ j.status }}</span>
+        <span class="muted">{{ j.processed }} rows processed</span>
+      </div>
+      <div class="progress" style="margin: 10px 0"><span [style.width.%]="j.progress"></span></div>
+      <div class="row" style="gap: 18px">
+        <span class="stat-pill ok"><app-icon name="check" [size]="15" /> {{ j.successCount }} added</span>
+        <span class="stat-pill err"><app-icon name="close" [size]="15" /> {{ j.errorCount }} failed</span>
+      </div>
+      @if (j.errors.length) {
+        <details style="margin-top: 10px">
+          <summary>{{ j.errors.length }} row error(s)</summary>
+          <ul class="err-list">
+            @for (e of j.errors.slice(0, 20); track e.row) {
+              <li>Row {{ e.row }}: {{ e.message }}</li>
+            }
+          </ul>
+        </details>
+      }
+    </div>
+  }
+
+  <div modalFooter>
+    <button class="btn btn-ghost" (click)="dismiss.emit()">Close</button>
+    <button class="btn btn-primary" [disabled]="!file() || uploading()" (click)="start()">
+      @if (uploading()) {
+        <span class="spinner"></span> Uploading…
+      } @else {
+        Start upload
+      }
+    </button>
+  </div>
+</app-modal>

@@ -1,0 +1,46 @@
+<app-modal title="Generate product report" (dismiss)="dismiss.emit()">
+  <div class="field">
+    <label>Format</label>
+    <div class="row">
+      <label class="radio">
+        <input type="radio" name="fmt" [checked]="format() === 'xlsx'" (change)="format.set('xlsx')" />
+        XLSX (Excel)
+      </label>
+      <label class="radio">
+        <input type="radio" name="fmt" [checked]="format() === 'csv'" (change)="format.set('csv')" />
+        CSV
+      </label>
+    </div>
+  </div>
+
+  <label class="radio">
+    <input type="checkbox" [checked]="useFilters()" (change)="useFilters.set(!useFilters())" />
+    Apply current search / category / sort filters
+  </label>
+
+  @if (job(); as j) {
+    <div class="job-box">
+      <div class="row between">
+        <span class="badge">{{ j.status }}</span>
+        <span class="muted">{{ j.processed }}/{{ j.total }} rows</span>
+      </div>
+      <div class="progress" style="margin: 10px 0"><span [style.width.%]="j.progress"></span></div>
+      @if (j.status === 'COMPLETED' && j.downloadUrl) {
+        <a class="btn btn-primary" style="width: 100%" [href]="downloadUrl(j)" download>
+          <app-icon name="download" [size]="16" /> Download report
+        </a>
+      }
+    </div>
+  }
+
+  <div modalFooter>
+    <button class="btn btn-ghost" (click)="dismiss.emit()">Close</button>
+    <button class="btn btn-primary" [disabled]="generating()" (click)="start()">
+      @if (generating()) {
+        <span class="spinner"></span> Generating…
+      } @else {
+        Generate
+      }
+    </button>
+  </div>
+</app-modal>

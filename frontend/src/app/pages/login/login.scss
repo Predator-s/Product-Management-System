@@ -1,0 +1,73 @@
+.login-wrap {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(1200px 600px at 20% -10%, var(--butter) 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 110%, var(--green-500) 0%, transparent 45%),
+    var(--green);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 36px 32px;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 26px;
+}
+.logo {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 12px;
+  border-radius: 16px;
+  background: var(--butter);
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-wrap {
+  position: relative;
+}
+.password-wrap .input {
+  padding-right: 44px;
+}
+.eye-btn {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 8px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.eye-btn:hover {
+  color: var(--green);
+  background: var(--green-tint);
+}
+.brand h1 {
+  font-size: 24px;
+}
+.brand p {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.hint {
+  text-align: center;
+  font-size: 12px;
+  margin: 18px 0 0;
+}

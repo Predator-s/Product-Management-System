@@ -1,0 +1,63 @@
+<app-modal [title]="isEdit() ? 'Edit product' : 'New product'" (dismiss)="dismiss.emit()">
+  <div class="field">
+    <label>Name</label>
+    <input class="input" [ngModel]="name()" (ngModelChange)="name.set($event)" />
+  </div>
+
+  <div class="row" style="gap: 14px; align-items: flex-start">
+    <div class="field grow">
+      <label>Price (₹)</label>
+      <input
+        class="input"
+        type="number"
+        min="0"
+        step="0.01"
+        [ngModel]="price()"
+        (ngModelChange)="price.set($event)"
+      />
+    </div>
+    <div class="field grow">
+      <label>Category</label>
+      <select class="input" [ngModel]="categoryId()" (ngModelChange)="categoryId.set($event)">
+        <option [ngValue]="null" disabled>Select…</option>
+        @for (c of categories(); track c.id) {
+          <option [ngValue]="c.id">{{ c.name }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Image</label>
+    <div class="image-picker">
+      <div class="image-preview">
+        @if (imagePreview()) {
+          <img [src]="imagePreview()" alt="preview" />
+        } @else if (existingImage()) {
+          <img [src]="serverUrl + existingImage()" alt="current" />
+        } @else {
+          <div class="placeholder"><app-icon name="image" [size]="26" /></div>
+        }
+      </div>
+      <label class="btn btn-ghost btn-sm">
+        Choose image
+        <input type="file" accept="image/*" hidden (change)="onImageSelected($event)" />
+      </label>
+    </div>
+  </div>
+
+  @if (error()) {
+    <p class="field-error">{{ error() }}</p>
+  }
+
+  <div modalFooter>
+    <button class="btn btn-ghost" (click)="dismiss.emit()">Cancel</button>
+    <button class="btn btn-primary" [disabled]="saving()" (click)="save()">
+      @if (saving()) {
+        <span class="spinner"></span> Saving…
+      } @else {
+        Save
+      }
+    </button>
+  </div>
+</app-modal>

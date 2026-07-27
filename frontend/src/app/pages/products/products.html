@@ -1,0 +1,118 @@
+<div class="page-head row between wrap">
+  <div>
+    <h1>Products</h1>
+    <p class="muted">{{ total() }} products in catalogue</p>
+  </div>
+  <div class="row wrap">
+    <button class="btn btn-ghost" (click)="showReport.set(true)"><app-icon name="download" [size]="16" /> Report</button>
+    <button class="btn btn-accent" (click)="showUpload.set(true)"><app-icon name="upload" [size]="16" /> Bulk upload</button>
+    <button class="btn btn-primary" (click)="openCreate()"><app-icon name="plus" [size]="16" /> New product</button>
+  </div>
+</div>
+
+<div class="card card-pad toolbar">
+  <div class="field grow" style="margin: 0">
+    <div class="search-wrap">
+      <span class="search-icon"><app-icon name="search" [size]="18" /></span>
+      <input
+        class="input"
+        placeholder="Search by product name..."
+        [ngModel]="search()"
+        (ngModelChange)="onSearchChange($event)"
+      />
+    </div>
+  </div>
+  <div class="field" style="margin: 0; min-width: 200px">
+    <select class="input" [ngModel]="categoryFilter()" (ngModelChange)="onCategoryFilterChange($event)">
+      <option value="">All categories</option>
+      @for (c of categories(); track c.id) {
+        <option [value]="c.name">{{ c.name }}</option>
+      }
+    </select>
+  </div>
+</div>
+
+<div class="card" style="margin-top: 16px">
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th style="width: 70px">Image</th>
+          <th>Product</th>
+          <th>Unique ID</th>
+          <th>Category</th>
+          <th class="sortable" (click)="toggleSort()" style="text-align: right">
+            <span class="sort-th">
+              Price
+              @if (sort() === 'asc') { <app-icon name="arrow-up" [size]="14" /> }
+              @else if (sort() === 'desc') { <app-icon name="arrow-down" [size]="14" /> }
+              @else { <app-icon name="sort" [size]="14" /> }
+            </span>
+          </th>
+          <th style="width: 120px; text-align: right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (loading()) {
+          <tr><td colspan="6"><div class="empty">Loading…</div></td></tr>
+        } @else if (items().length === 0) {
+          <tr><td colspan="6"><div class="empty">No products match your filters</div></td></tr>
+        } @else {
+          @for (p of items(); track p.id) {
+            <tr>
+              <td>
+                @if (p.image) {
+                  <img class="thumb" [src]="serverUrl + p.image" alt="{{ p.name }}" />
+                } @else {
+                  <div class="thumb placeholder"><app-icon name="image" [size]="20" /></div>
+                }
+              </td>
+              <td class="name-cell">{{ p.name }}</td>
+              <td><span class="badge badge-mono">{{ p.uniqueId }}</span></td>
+              <td><span class="badge">{{ p.category?.name }}</span></td>
+              <td style="text-align: right" class="mono">₹{{ p.price.toFixed(2) }}</td>
+              <td>
+                <div class="row" style="justify-content: flex-end; gap: 6px">
+                  <button class="btn btn-ghost btn-icon btn-sm" (click)="openEdit(p)" aria-label="Edit"><app-icon name="edit" [size]="16" /></button>
+                  <button class="btn btn-danger btn-icon btn-sm" (click)="remove(p)" aria-label="Delete"><app-icon name="trash" [size]="16" /></button>
+                </div>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <app-pagination
+    [page]="page()"
+    [pageSize]="pageSize()"
+    [total]="total()"
+    [totalPages]="totalPages()"
+    (pageChange)="onPageChange($event)"
+    (pageSizeChange)="onPageSizeChange($event)"
+  />
+</div>
+
+@if (showForm()) {
+  <app-product-form-dialog
+    [product]="editing()"
+    [categories]="categories()"
+    (saved)="onFormSaved()"
+    (dismiss)="showForm.set(false)"
+  />
+}
+
+@if (showUpload()) {
+  <app-bulk-upload-dialog
+    (completed)="onUploadCompleted()"
+    (dismiss)="showUpload.set(false)"
+  />
+}
+
+@if (showReport()) {
+  <app-report-dialog
+    [filters]="reportFilters()"
+    (dismiss)="showReport.set(false)"
+  />
+}

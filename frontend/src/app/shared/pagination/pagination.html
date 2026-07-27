@@ -1,0 +1,25 @@
+<div class="pager row between wrap">
+  <div class="row">
+    <span class="muted">Rows:</span>
+    <select class="input pgsize" [ngModel]="pageSize()" (ngModelChange)="changeSize($event)">
+      @for (size of pageSizes; track size) {
+        <option [value]="size">{{ size }}</option>
+      }
+    </select>
+    <span class="muted">Showing {{ rangeFrom() }}–{{ rangeTo() }} of {{ total() }}</span>
+  </div>
+  <div class="row">
+    <button class="btn btn-ghost btn-sm" [disabled]="page() === 1" (click)="goto(page() - 1)">Prev</button>
+    @for (p of pages(); track p) {
+      <button
+        class="btn btn-sm"
+        [class.btn-primary]="p === page()"
+        [class.btn-ghost]="p !== page()"
+        (click)="goto(p)"
+      >
+        {{ p }}
+      </button>
+    }
+    <button class="btn btn-ghost btn-sm" [disabled]="page() === totalPages()" (click)="goto(page() + 1)">Next</button>
+  </div>
+</div>

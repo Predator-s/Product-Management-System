@@ -1,0 +1,34 @@
+<app-modal [title]="isEdit() ? 'Edit user' : 'New user'" [maxWidth]="440" (dismiss)="dismiss.emit()">
+  <div class="field">
+    <label>Name</label>
+    <input class="input" [ngModel]="name()" (ngModelChange)="name.set($event)" />
+  </div>
+  <div class="field">
+    <label>Email</label>
+    <input class="input" type="email" [ngModel]="email()" (ngModelChange)="email.set($event)" />
+  </div>
+  <div class="field">
+    <label>Password {{ isEdit() ? '(leave blank to keep)' : '' }}</label>
+    <input
+      class="input"
+      type="password"
+      autocomplete="new-password"
+      [ngModel]="password()"
+      (ngModelChange)="password.set($event)"
+    />
+  </div>
+  @if (error()) {
+    <p class="field-error">{{ error() }}</p>
+  }
+
+  <div modalFooter>
+    <button class="btn btn-ghost" (click)="dismiss.emit()">Cancel</button>
+    <button class="btn btn-primary" [disabled]="saving()" (click)="save()">
+      @if (saving()) {
+        <span class="spinner"></span> Saving…
+      } @else {
+        Save
+      }
+    </button>
+  </div>
+</app-modal>

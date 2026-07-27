@@ -1,0 +1,63 @@
+<div class="page-head row between wrap">
+  <div>
+    <h1>Categories</h1>
+    <p class="muted">{{ items().length }} categories</p>
+  </div>
+  <button class="btn btn-primary" (click)="openCreate()"><app-icon name="plus" [size]="16" /> New category</button>
+</div>
+
+<div class="card card-pad">
+  <div class="search-wrap" style="max-width: 340px">
+    <span class="search-icon"><app-icon name="search" [size]="18" /></span>
+    <input
+      class="input"
+      placeholder="Search categories..."
+      [ngModel]="search()"
+      (ngModelChange)="onSearchChange($event)"
+    />
+  </div>
+</div>
+
+<div class="card" style="margin-top: 16px">
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Unique ID</th>
+          <th>Products</th>
+          <th style="width: 120px; text-align: right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (loading()) {
+          <tr><td colspan="4"><div class="empty">Loading…</div></td></tr>
+        } @else if (items().length === 0) {
+          <tr><td colspan="4"><div class="empty">No categories yet</div></td></tr>
+        } @else {
+          @for (c of items(); track c.id) {
+            <tr>
+              <td style="font-weight: 600">{{ c.name }}</td>
+              <td><span class="badge badge-mono">{{ c.uniqueId }}</span></td>
+              <td><span class="badge">{{ c.productCount ?? 0 }}</span></td>
+              <td>
+                <div class="row" style="justify-content: flex-end; gap: 6px">
+                  <button class="btn btn-ghost btn-icon btn-sm" (click)="openEdit(c)" aria-label="Edit"><app-icon name="edit" [size]="16" /></button>
+                  <button class="btn btn-danger btn-icon btn-sm" (click)="remove(c)" aria-label="Delete"><app-icon name="trash" [size]="16" /></button>
+                </div>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+@if (showForm()) {
+  <app-category-form-dialog
+    [category]="editing()"
+    (saved)="onSaved()"
+    (dismiss)="showForm.set(false)"
+  />
+}

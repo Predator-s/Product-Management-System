@@ -1,0 +1,58 @@
+<div class="page-head row between wrap">
+  <div>
+    <h1>Users</h1>
+    <p class="muted">{{ items().length }} users</p>
+  </div>
+  <button class="btn btn-primary" (click)="openCreate()"><app-icon name="plus" [size]="16" /> New user</button>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Created</th>
+          <th style="width: 120px; text-align: right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (loading()) {
+          <tr><td colspan="4"><div class="empty">Loading…</div></td></tr>
+        } @else if (items().length === 0) {
+          <tr><td colspan="4"><div class="empty">No users</div></td></tr>
+        } @else {
+          @for (u of items(); track u.id) {
+            <tr>
+              <td style="font-weight: 600">
+                {{ u.name || '—' }}
+                @if (u.id === auth.user()?.id) { <span class="badge" style="margin-left: 6px">you</span> }
+              </td>
+              <td>{{ u.email }}</td>
+              <td class="muted">{{ u.createdAt | date: 'mediumDate' }}</td>
+              <td>
+                <div class="row" style="justify-content: flex-end; gap: 6px">
+                  <button class="btn btn-ghost btn-icon btn-sm" (click)="openEdit(u)" aria-label="Edit"><app-icon name="edit" [size]="16" /></button>
+                  @if (u.id !== auth.user()?.id) {
+                    <button class="btn btn-danger btn-icon btn-sm" (click)="remove(u)" aria-label="Delete">
+                      <app-icon name="trash" [size]="16" />
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+@if (showForm()) {
+  <app-user-form-dialog
+    [user]="editing()"
+    (saved)="onSaved()"
+    (dismiss)="showForm.set(false)"
+  />
+}

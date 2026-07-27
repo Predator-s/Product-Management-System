@@ -1,0 +1,56 @@
+<div class="layout">
+  <aside class="sidebar" [class.open]="sidebarOpen()">
+    <div class="brand">
+      <span class="logo"><app-icon name="package" [size]="20" /></span>
+      <div>
+        <div class="brand-name">Product Manager</div>
+        <div class="brand-sub">catalogue admin</div>
+      </div>
+    </div>
+
+    <nav>
+      @for (item of nav; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          class="nav-item"
+          (click)="close()"
+        >
+          <span class="nav-icon"><app-icon [name]="item.icon" [size]="18" /></span>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="user-chip">
+        <div class="avatar">{{ (auth.user()?.name || auth.user()?.email || '?').charAt(0).toUpperCase() }}</div>
+        <div class="user-meta">
+          <div class="user-name">{{ auth.user()?.name || 'User' }}</div>
+          <div class="user-email">{{ auth.user()?.email }}</div>
+        </div>
+      </div>
+      <button class="btn btn-sm logout-btn" (click)="auth.logout()">
+        <app-icon name="log-out" [size]="16" /> Sign out
+      </button>
+    </div>
+  </aside>
+
+  @if (sidebarOpen()) {
+    <div class="scrim" (click)="close()"></div>
+  }
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn-ghost btn-icon menu-btn" (click)="toggle()" aria-label="Menu">
+        <app-icon name="menu" [size]="20" />
+      </button>
+      <div class="grow"></div>
+      <!-- <span class="badge"><app-icon name="sparkles" [size]="14" /> Butter &amp; Green</span> -->
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

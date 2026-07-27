@@ -1,0 +1,73 @@
+<div class="page-head">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="muted">Overview of your product catalogue</p>
+  </div>
+</div>
+
+<div class="stats">
+  <a routerLink="/products" class="stat card">
+    <div class="stat-icon"><app-icon name="package" [size]="24" /></div>
+    <div>
+      <div class="stat-value">{{ loading() ? '—' : productCount() }}</div>
+      <div class="stat-label">Products</div>
+    </div>
+  </a>
+  <a routerLink="/categories" class="stat card">
+    <div class="stat-icon"><app-icon name="tag" [size]="24" /></div>
+    <div>
+      <div class="stat-value">{{ loading() ? '—' : categoryCount() }}</div>
+      <div class="stat-label">Categories</div>
+    </div>
+  </a>
+  <a routerLink="/users" class="stat card">
+    <div class="stat-icon"><app-icon name="users" [size]="24" /></div>
+    <div>
+      <div class="stat-value">{{ loading() ? '—' : userCount() }}</div>
+      <div class="stat-label">Users</div>
+    </div>
+  </a>
+</div>
+
+<div class="grid">
+  <div class="card card-pad">
+    <div class="row between" style="margin-bottom: 14px">
+      <h3>Recent products</h3>
+      <a routerLink="/products" class="btn btn-ghost btn-sm">View all</a>
+    </div>
+    @if (recent().length) {
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>Product</th><th>Category</th><th style="text-align:right">Price</th></tr>
+          </thead>
+          <tbody>
+            @for (p of recent(); track p.id) {
+              <tr>
+                <td>{{ p.name }}</td>
+                <td><span class="badge">{{ p.category?.name }}</span></td>
+                <td style="text-align:right" class="mono">₹{{ p.price.toFixed(2) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty">No products yet</div>
+    }
+  </div>
+
+  <div class="card card-pad">
+    <h3 style="margin-bottom: 14px">Top categories</h3>
+    @if (topCategories().length) {
+      @for (c of topCategories(); track c.id) {
+        <div class="cat-row">
+          <span>{{ c.name }}</span>
+          <span class="badge">{{ c.productCount ?? 0 }} products</span>
+        </div>
+      }
+    } @else {
+      <div class="empty">No categories yet</div>
+    }
+  </div>
+</div>

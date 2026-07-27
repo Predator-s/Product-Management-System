@@ -1,0 +1,20 @@
+<app-modal [title]="isEdit() ? 'Edit category' : 'New category'" [maxWidth]="420" (dismiss)="dismiss.emit()">
+  <div class="field">
+    <label>Name</label>
+    <input class="input" [ngModel]="name()" (ngModelChange)="name.set($event)" (keyup.enter)="save()" />
+  </div>
+  @if (error()) {
+    <p class="field-error">{{ error() }}</p>
+  }
+
+  <div modalFooter>
+    <button class="btn btn-ghost" (click)="dismiss.emit()">Cancel</button>
+    <button class="btn btn-primary" [disabled]="saving()" (click)="save()">
+      @if (saving()) {
+        <span class="spinner"></span> Saving…
+      } @else {
+        Save
+      }
+    </button>
+  </div>
+</app-modal>
